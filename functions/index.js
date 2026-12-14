@@ -1,4 +1,4 @@
-const admin = require("firebase-admin");
+const {initializeApp, applicationDefault} = require("firebase-admin/app");
 const jsonDiff = require("json-diff");
 const logger = require("firebase-functions/logger");
 
@@ -6,7 +6,7 @@ const {onConfigUpdated} = require("firebase-functions/v2/remoteConfig");
 const {defineSecret} = require("firebase-functions/params");
 const {getRemoteConfig} = require("firebase-admin/remote-config");
 
-const app = admin.initializeApp({credential: admin.credential.applicationDefault()});
+const app = initializeApp({credential: applicationDefault()});
 
 // Register the private Slack incoming webhook secret
 const slackIncomingWebhook = defineSecret("SLACK_INCOMING_WEBHOOK");
