@@ -30,7 +30,7 @@ exports.remoteConfigUpdate = onConfigUpdated({secrets: [slackIncomingWebhook]}, 
     });
 
     // Diff Remote Config templates
-    const diff = jsonDiff.diffString(previous, current, {maxElisions: 0});
+    const diff = jsonDiff.diffString(previous, current, {maxElisions: 0, color: false});
     logger.log("diff", diff);
 
     // Build Slack payload https://api.slack.com/reference/block-kit/blocks
@@ -57,7 +57,7 @@ exports.remoteConfigUpdate = onConfigUpdated({secrets: [slackIncomingWebhook]}, 
         // Description
         ...(event.data.description ? [{"type": "context", "elements": [{"type": "mrkdwn", "text": `*Description*: ${event.data.description}`}]}] : []),
         // Diff
-        ...(diff ? [{"type": "rich_text", "elements": [{"type": "rich_text_preformatted", "elements": [{"type": "text", "text": diff}]}]}] : []),
+        ...(diff ? [{"type": "rich_text", "elements": [{"type": "rich_text_preformatted", "language": "diff", "elements": [{"type": "text", "text": diff}]}]}] : []),
       ],
     };
     logger.log("payload", payload);
